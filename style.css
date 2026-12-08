@@ -1,0 +1,82 @@
+/* Using a CSS variable to make changing the theme color super easy later */
+:root {
+  --theme-color: #00be9c;
+  --bg-color: #e60031;
+  --text-dark: #005f54;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Brush Script MT', cursive, sans-serif;
+  /* Centering layout: uses flexbox to lock the card exactly in the middle of the screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Fills screen height completely */
+  min-height: 100svh; /* Modern mobile-safe viewport height to account for moving URL bars */
+  padding: 12px; /* This creates the uniform border background frame around your card on mobile */
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 15px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  
+  /* Responsive Width Logic */
+  width: 100%;
+  max-width: 550px;
+  
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--theme-color);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.card-text {
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.card-text-ending {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--theme-color);
+  margin-bottom: 1.5rem;
+}
+
+.card-text-verse {
+  font-size: 2rem;
+  font-style: bold;
+  color: var(--theme-color);
+  margin-bottom: 1.5rem;
+}
+
+.card-image {
+  display: block;
+  max-width: 80%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
