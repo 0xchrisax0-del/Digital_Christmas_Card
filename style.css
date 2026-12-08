@@ -1,4 +1,4 @@
-/* Using a CSS variable to make changing the theme color super easy later */
+/* CSS Variables for Theming */
 :root {
   --theme-color: #00be9c;
   --bg-color: #e60031;
@@ -14,16 +14,27 @@
 body {
   background-color: var(--bg-color);
   font-family: 'Brush Script MT', cursive, sans-serif;
-  /* Centering layout: uses flexbox to lock the card exactly in the middle of the screen */
+
+  /* Centering layout */
   display: flex;
   justify-content: center;
   align-items: center;
+
   min-height: 100vh; /* Fills screen height completely */
   min-height: 100svh; /* Modern mobile-safe viewport height to account for moving URL bars */
   padding: 12px; /* This creates the uniform border background frame around your card on mobile */
 }
 
+#snowCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
 .card {
+  /* Colors and Borders */
   background-color: #fff;
   border-radius: 15px;
   border: 1px solid #e0e0e0;
@@ -33,8 +44,12 @@ body {
   width: 100%;
   max-width: 550px;
   
+  /* Padding and Alignment */
   padding: 40px 28px;
   text-align: center;
+
+  position: relative;
+  z-index: 20;
 }
 
 .card-body {
@@ -47,14 +62,16 @@ body {
   font-size: 3rem;
   font-weight: bold;
   color: var(--theme-color);
+
   margin-bottom: 1.5rem;
   line-height: 1.2;
 }
 
 .card-text {
-  font-size: 1.35rem;
+  font-size: 1.75rem;
   font-weight: bold;
   color: var(--text-dark);
+
   margin-bottom: 0.75rem;
   line-height: 1.5;
 }
@@ -62,20 +79,30 @@ body {
 .card-text-ending {
   font-size: 1.5rem;
   font-weight: bold;
+
   color: var(--theme-color);
   margin-bottom: 1.5rem;
 }
 
 .card-text-verse {
   font-size: 2rem;
-  font-style: bold;
+  font-weight: bold;
+
   color: var(--theme-color);
   margin-bottom: 1.5rem;
 }
 
+.name-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+
+  color: var(--text-dark);
+  margin-top: 1rem;
+}
+
 .card-image {
   display: block;
-  max-width: 80%;
+  max-width: 85%;
   height: auto;
   border-radius: 10px;
   margin-bottom: 2rem;
